@@ -198,15 +198,15 @@ export async function runCli(args: readonly string[]): Promise<void> {
         await promptVisible(rl, "Protocol (ftps or sftp) [ftps]: ")
       ).toLowerCase();
       const protocol = protocolRaw === "sftp" ? "sftp" : "ftps";
-      const host = await promptVisible(rl, "Host (e.g. server366.web-hosting.com): ");
+      const host = await promptVisible(rl, "Host (e.g. ftp.example.com): ");
       const defaultPort = protocol === "sftp" ? "22" : "21";
       const portRaw = await promptVisible(rl, `Port [${defaultPort}]: `);
       const port = Number(portRaw || defaultPort);
       const baseRemoteDir =
         (await promptVisible(
           rl,
-          "Remote target directory [/public_html/blindkey]: ",
-        )) || "/public_html/blindkey";
+          "Remote target directory [/public_html]: ",
+        )) || "/public_html";
       const username = await promptVisible(rl, "FTP/SFTP Username: ");
       rl.close();
 
