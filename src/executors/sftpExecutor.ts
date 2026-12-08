@@ -101,6 +101,7 @@ export const defaultRemoteTransferClientFactory: RemoteTransferClientFactory =
           return res !== false;
         },
         async upload(localPath: string, remotePath: string): Promise<void> {
+          await client.mkdir(path.posix.dirname(remotePath), true).catch(() => {});
           await client.fastPut(localPath, remotePath);
         },
         async close(): Promise<void> {
@@ -143,7 +144,12 @@ export const defaultRemoteTransferClientFactory: RemoteTransferClientFactory =
         return items.some((i) => i.name === name);
       },
       async upload(localPath: string, remotePath: string): Promise<void> {
-        await ftp.uploadFrom(localPath, remotePath);
+        const dir = path.posix.dirname(remotePath);
+        const fileName = path.posix.basename(remotePath);
+        if (dir !== "/" && dir !== ".") {
+          await ftp.ensureDir(dir);
+        }
+        await ftp.uploadFrom(localPath, fileName);
       },
       async close(): Promise<void> {
         ftp.close();
